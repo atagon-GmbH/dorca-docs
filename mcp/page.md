@@ -1,14 +1,21 @@
 # Dorca Cloud MCP server
 
-The [Model Context Protocol (MCP)](/docs/glossary/#mcp-model-context-protocol) server lets AI agents and LLM clients use the Dorca Cloud API. It can deploy a repository, wait for the build, read logs, and change domains, volumes and variables. It uses the same account and token as the [CLI](/docs/cli/) and the [JavaScript SDK](/docs/sdks/javascript/).
+The [Model Context Protocol (MCP)](/docs/glossary/#mcp-model-context-protocol)
+server lets AI agents and LLM clients use the Dorca Cloud API. It can deploy a repository, wait for the build,
+read logs, and change domains, volumes and variables. It uses the same account and token as the [CLI](/docs/cli/)
+and the [JavaScript SDK](/docs/sdks/javascript/).
 
-The server is at `https://api.dorca.dev/mcp`. Add the URL and a token to your MCP client. There is no package or container to run. The setup for Claude Code MCP, Cursor MCP and VS Code is the same: the URL plus an access token.
+The server is at `https://api.dorca.dev/mcp`. Add the URL and a token to your MCP client.
+There is no package or container to run. The setup for Claude Code MCP, Cursor MCP and VS Code is the same:
+the URL plus an access token.
 
 ## Install the server
 
-Use `https://api.dorca.dev/mcp` as the URL and Streamable HTTP as the transport. Send the token in the `Authorization` header. A `Bearer ` prefix also works.
+Use `https://api.dorca.dev/mcp` as the URL and Streamable HTTP as the transport. Send the token in the `Authorization`
+header. A `Bearer ` prefix also works.
 
-You need a Dorca Cloud account and an access token from your account settings. The token can do everything your account can, so create a separate one for the assistant.
+You need a Dorca Cloud account and an access token from your account settings.
+The token can do everything your account can, so create a separate one for the assistant.
 
 ### Claude Code
 
@@ -18,7 +25,8 @@ claude mcp add --transport http atagon-cloud https://api.dorca.dev/mcp \
   --header "Authorization: YOUR_ACCESS_TOKEN"
 ```
 
-`--scope project` writes the entry to `.mcp.json`. Use `--scope user` to make the server available in every session. Run `claude mcp list` to check the registration and `/mcp` inside a session to see the tools.
+`--scope project` writes the entry to `.mcp.json`. Use `--scope user` to make the server available in every session.
+Run `claude mcp list` to check the registration and `/mcp` inside a session to see the tools.
 
 ### Cursor
 
@@ -42,11 +50,13 @@ Add the server by hand:
 }
 ```
 
-Cursor reads `.cursor/mcp.json` in the project and `~/.cursor/mcp.json` for all projects. Keep tokens out of committed project files.
+Cursor reads `.cursor/mcp.json` in the project and `~/.cursor/mcp.json` for all projects.
+Keep tokens out of committed project files.
 
 ### VS Code
 
-Run **Chat: Open Customizations → MCP Servers → Add Server**, choose **HTTP**, and enter the URL and `Authorization` header.
+Run **Chat: Open Customizations → MCP Servers → Add Server**, choose **HTTP**, and enter the URL and `Authorization`
+header.
 
 Current VS Code builds read `.mcp.json` at the repository root:
 
@@ -83,7 +93,8 @@ Open the Cascade panel menu and choose **Open MCP config file**, then add:
 }
 ```
 
-Save the file and reload Windsurf. To keep the token out of the file, use `"Authorization": "${env:ATAGON_CLOUD_TOKEN}"` and export `ATAGON_CLOUD_TOKEN` first.
+Save the file and reload Windsurf. To keep the token out of the file, use `"Authorization": "${env:ATAGON_CLOUD_TOKEN}"`
+and export `ATAGON_CLOUD_TOKEN` first.
 
 ### Claude Desktop
 
@@ -109,7 +120,9 @@ Claude Desktop needs the `mcp-remote` bridge for remote HTTP servers. Add this t
 }
 ```
 
-The file is at `~/Library/Application Support/Claude/claude_desktop_config.json` on macOS and `%APPDATA%\Claude\claude_desktop_config.json` on Windows. Quit Claude Desktop completely and reopen it after saving.
+The file is at `~/Library/Application Support/Claude/claude_desktop_config.json`
+on macOS and `%APPDATA%\Claude\claude_desktop_config.json` on Windows.
+Quit Claude Desktop completely and reopen it after saving.
 
 ### Other clients
 
@@ -142,7 +155,8 @@ curl -sS https://api.dorca.dev/mcp \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 ```
 
-A response with `result.tools` means the token and URL are correct. A `403` is an authentication problem. A `404` usually means the path is wrong.
+A response with `result.tools` means the token and URL are correct. A `403` is an authentication problem. A `404`
+usually means the path is wrong.
 
 Then ask the client:
 
@@ -154,36 +168,39 @@ The assistant should call `list` and return your apps and pages.
 
 ## Available tools
 
-| Tool | What it does |
-|------|--------------|
-| `deploy` | Start a deployment and return a job id. |
-| `deployStatus` | Get the state and result of a deployment job. |
-| `list` | List every app, page and database in the tenant. |
-| `find` | Find an element by its exact name. |
-| `elementInfo` | Get an element's configuration and status. |
-| `elementRemove` | Remove an element. |
-| `elementAction` | Start, stop or restart an app. |
-| `elementGetLogs` | Read an element's logs. |
-| `getDomainTarget` | Get the DNS target for a custom domain. |
-| `elementAddDomain` | Attach a custom domain to an element. |
-| `elementRemoveDomain` | Detach a custom domain. |
-| `elementListDomains` | List an element's domains. |
-| `elementAddMount` | Attach a volume mount to an app. |
-| `elementRemoveMount` | Detach a volume mount. |
-| `elementListMounts` | List an app's volume mounts. |
-| `elementAddVariable` | Add or update an environment variable. |
-| `elementRemoveVariable` | Delete an environment variable. |
-| `elementListVariables` | List an element's environment variables. |
-| `deploymentLogsGet` | Read a deployment's build log. |
-| `deploymentLogMessage` | Append a message to a deployment log. |
-| `sourceGetUploadURL` | Get a pre-signed upload URL for a source archive. |
-| `info` | Get the External API version. |
+| Tool                    | What it does                                      |
+|-------------------------|---------------------------------------------------|
+| `deploy`                | Start a deployment and return a job id.           |
+| `deployStatus`          | Get the state and result of a deployment job.     |
+| `list`                  | List every app, page and database in the tenant.  |
+| `find`                  | Find an element by its exact name.                |
+| `elementInfo`           | Get an element's configuration and status.        |
+| `elementRemove`         | Remove an element.                                |
+| `elementAction`         | Start, stop or restart an app.                    |
+| `elementGetLogs`        | Read an element's logs.                           |
+| `getDomainTarget`       | Get the DNS target for a custom domain.           |
+| `elementAddDomain`      | Attach a custom domain to an element.             |
+| `elementRemoveDomain`   | Detach a custom domain.                           |
+| `elementListDomains`    | List an element's domains.                        |
+| `elementAddMount`       | Attach a volume mount to an app.                  |
+| `elementRemoveMount`    | Detach a volume mount.                            |
+| `elementListMounts`     | List an app's volume mounts.                      |
+| `elementAddVariable`    | Add or update an environment variable.            |
+| `elementRemoveVariable` | Delete an environment variable.                   |
+| `elementListVariables`  | List an element's environment variables.          |
+| `deploymentLogsGet`     | Read a deployment's build log.                    |
+| `deploymentLogMessage`  | Append a message to a deployment log.             |
+| `sourceGetUploadURL`    | Get a pre-signed upload URL for a source archive. |
+| `info`                  | Get the External API version.                     |
+| `profile`               | Get the current tenant and user.                  |
 
 The server also exposes `atagon://docs/how-it-works.md` and `atagon://docs/template.md` as MCP resources.
 
 ## Deploy from an assistant
 
-`deploy` starts a job and returns a `jobId`. Call `deployStatus` until the job is `done` or `failed`. The tool takes one `options` object with the same fields as a resource in `template.yaml`. `deploymentId`, `name`, `source` and `type` are required:
+`deploy` starts a job and returns a `jobId`. Call `deployStatus` until the job is `done` or `failed`.
+The tool takes one `options` object with the same fields as a resource in `template.yaml`. `deploymentId`, `name`
+, `source` and `type` are required:
 
 ```json
 {
@@ -202,7 +219,8 @@ The server also exposes `atagon://docs/how-it-works.md` and `atagon://docs/templ
 
 `source` can be a Git repository URL, `registry://nginx:alpine` for `app:dockerImage`, or an `upload://...` key.
 
-The MCP server cannot read your local filesystem, so `source: "./"` will not upload anything. For local files, use `cloud deploy` or the SDK.
+The MCP server cannot read your local filesystem, so `source: "./"` will not upload anything. For local files,
+use `cloud deploy` or the SDK.
 
 A typical deployment is `find` or `list`, then `deploy`, then `deployStatus` until the job finishes.
 
@@ -223,12 +241,13 @@ A typical deployment is `find` or `list`, then `deploy`, then `deployStatus` unt
 
 ### Claude Desktop does not start the server
 
-Confirm Node.js 18 or newer is installed and `npx --version` works. If the server still does not appear on Windows, use the full path to `npx.cmd`.
+Confirm Node.js 18 or newer is installed and `npx --version` works. If the server still does not appear on Windows,
+use the full path to `npx.cmd`.
 
 <NextStep
-    prevHref="/docs/sdks/javascript/api-reference/"
-    prevTitle="JavaScript API reference"
-    href="/docs/template/"
-    title="template.yaml reference"
-    description="Every field you can pass to a deployment, including the options used by the MCP deploy tool."
+prevHref="/docs/sdks/javascript/api-reference/"
+prevTitle="JavaScript API reference"
+href="/docs/template/"
+title="template.yaml reference"
+description="Every field you can pass to a deployment, including the options used by the MCP deploy tool."
 />

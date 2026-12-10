@@ -32,7 +32,7 @@ Dorca Cloud takes a declarative `template.yaml`, turns each resource into a depl
 The CLI shows the log while this runs and prints a live-log URL:
 
 ```text
-https://dorca.dev/d/<deploymentId>
+https://my.dorca.dev/d/<deploymentId>
 ```
 
 The SDK can start the same deployment and poll it until it finishes.
@@ -62,7 +62,7 @@ A successful deployment returns a result like this:
 ```json
 {
   "success": true,
-  "url": "my-app.dorca.dev",
+  "url": "my-app-a1b.dorca.dev",
   "deploymentId": "a1b2c3d"
 }
 ```

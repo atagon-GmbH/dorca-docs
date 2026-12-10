@@ -101,7 +101,7 @@ and `cloud.use()`.
 The CLI streams logs while it runs and prints a live-log URL:
 
 ```text
-https://dorca.dev/d/<deploymentId>
+https://my.dorca.dev/d/<deploymentId>
 ```
 
 Afterward:

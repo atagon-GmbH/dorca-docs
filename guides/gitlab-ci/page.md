@@ -1,6 +1,6 @@
 # Deploy with GitLab CI
 
-The [Dorca Cloud GitLab CI step](https://gitlab.com/atagon-gmbh/dorca-gitlab-step) adds a deploy job to your pipeline. The job wraps [`dorca-js-sdk`](https://www.npmjs.com/package/dorca-js-sdk): it reads a template, uploads the source, waits for the build and fails the job if the deploy fails.
+The [Dorca Cloud GitLab CI step](https://gitlab.com/atagon-gmbh/dorca-gitlab-step) adds a deploy job to your pipeline. The job wraps [`dorca-js-sdk`](https://www.npmjs.com/package/dorca-js-sdk): it reads a template, uploads the source, waits for the build and fails the job if the deploy fails. It is published in the [GitLab CI/CD Catalog](https://gitlab.com/explore/catalog/atagon-gmbh/dorca-gitlab-step?tab=components).
 
 Include it once per resource: each job deploys exactly one.
 

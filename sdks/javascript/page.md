@@ -269,6 +269,7 @@ Useful system methods:
 ```javascript
 await cloud.cloudStatus(); // Dorca Cloud availability
 await cloud.checkToken();  // { success, isValid }
+await cloud.getProfile();   // { tenantId, username, version, ... }
 await cloud.list();        // all elements
 await cloud.find("my-app"); // exact-name lookup
 ```

@@ -1,6 +1,6 @@
 # Deploy with the GitHub Action
 
-GitHub Actions can handle the deploy for you. The [Dorca Cloud action](https://github.com/atagon-GmbH/dorca-github-action) is a small composite action around [`dorca-js-sdk`](https://www.npmjs.com/package/dorca-js-sdk). It reads a template, uploads the source, waits for the build and fails the job if the deploy fails.
+GitHub Actions can handle the deploy for you. The [Dorca Cloud action](https://github.com/atagon-GmbH/dorca-github-action) is a small composite action around [`dorca-js-sdk`](https://www.npmjs.com/package/dorca-js-sdk). It reads a template, uploads the source, waits for the build and fails the job if the deploy fails. It is also listed on the [GitHub Marketplace](https://github.com/marketplace/actions/deploy-to-dorca-cloud).
 
 Point it at a `template.yaml` with one resource and you get a deploy on every push.
 

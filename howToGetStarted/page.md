@@ -141,13 +141,13 @@ A successful deploy ends with a summary containing the live URL:
 
 ```text
 ✔ Deployment finished
-  URL: https://my-app.dorca.dev
+  URL: https://my-app-a1b.dorca.dev
 ```
 
 The CLI also prints a live-log URL:
 
 ```text
-https://dorca.dev/d/<deploymentId>
+https://my.dorca.dev/d/<deploymentId>
 ```
 
 If the deploy fails, open that URL or run `cloud logs <elementId>` and look for the failed step. Common fixes are in [Troubleshooting](/docs/troubleshooting/).

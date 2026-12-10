@@ -1,17 +1,18 @@
 # JavaScript SDK API reference
 
-Every method returns a promise that resolves to a plain object. API-level failures resolve with `success: false` and an `error`; they are not thrown. Always check `success` before using the rest of the result.
+Every method returns a promise that resolves to a plain object. API-level failures resolve with `success: false`
+and an `error`; they are not thrown. Always check `success` before using the rest of the result.
 
 The default endpoint is `https://api.dorca.dev`. All requests are authenticated with the token passed to the factory.
 
 <LearningGoals>
-- Find the method for a deployment, source or element task.
-- Read a method's parameters and return shape quickly.
-- Recognise which element operations apply only to apps.
+    - Find the method for a deployment, source or element task.
+    - Read a method's parameters and return shape quickly.
+    - Recognise which element operations apply only to apps.
 </LearningGoals>
 
 <Note>
-    `onLogChange()` is the one method that is not a promise. It returns `{unsubscribe, reFetch}` immediately.
+`onLogChange()` is the one method that is not a promise. It returns `{unsubscribe, reFetch}` immediately.
 </Note>
 
 ## Methods
@@ -28,6 +29,7 @@ The default endpoint is `https://api.dorca.dev`. All requests are authenticated 
 - **[`listSecrets()`](#list-secrets)**, List tenant secrets.
 - **[`cloudStatus()`](#cloud-status)**, Check Dorca Cloud availability.
 - **[`checkToken()`](#check-token)**, Validate the access token.
+- **[`getProfile()`](#get-profile)**, Read the current tenant + user.
 - **[`getDomainTarget()`](#get-domain-target)**, Compute a custom domain's DNS target.
 - **[`use()`](#use)**, Select an element for the operations below.
 - **[`info()`](#info)**, Read element configuration.
@@ -85,11 +87,15 @@ const result = await cloud.deploy({
 
 - **`name`**, Type: string. Required: Yes. Resource name. At least two characters.
 - **`type`**, Type: string. Required: Yes. Runtime type, for example `nodejs:20`, `next.js`, `docker` or `html`.
-- **`source`**, Type: string. Required: Yes. Local directory, local `.tar`, Git repository, HTTPS `.tar` or `registry://...`.
-- **`repoTag`**, Type: string. Required: No. Branch or tag to build when `source` is a Git repository. Defaults to the provider's default branch.
-- **`deploymentId`**, Type: string. Required: No. Unique id of at least five characters. A seven-character id is generated when omitted.
+- **`source`**, Type: string. Required: Yes. Local directory, local `.tar`, Git repository, HTTPS `.tar`
+or `registry://...`.
+- **`repoTag`**, Type: string. Required: No. Branch or tag to build when `source` is a Git repository.
+Defaults to the provider's default branch.
+- **`deploymentId`**, Type: string. Required: No. Unique id of at least five characters.
+A seven-character id is generated when omitted.
 - **`region`**, Type: string. Required: No. Defaults to `HEL`.
-- **`size`**, Type: string. Required: No. Defaults to `md`. Accepted values are `sm`, `md`, `lg`, `xl`, `xxl` and their long forms.
+- **`size`**, Type: string. Required: No. Defaults to `md`. Accepted values are `sm`, `md`, `lg`, `xl`, `xxl`
+and their long forms.
 - **`httpPort`**, Type: integer. Required: No. Port the process listens on inside the container.
 - **`startFile`**, Type: string. Required: No. Entry point for Node.js and Python apps.
 - **`exposedPorts`**, Type: integer[]. Required: No. Additional ports. `httpPort` is added automatically.
@@ -105,7 +111,7 @@ Returns the deployment result:
 {
   "success": true,
   "buildDone": true,
-  "url": "my-app.dorca.dev",
+  "url": "my-app-a1b.dorca.dev",
   "resourcesName": "my-app",
   "deploymentId": "a1b2c3d"
 }
@@ -115,7 +121,8 @@ A failed build returns `success: false` and an `error`.
 
 ## deployUpload
 
-Start a deployment for a source that is already available to the server. This is the lower-level call used after `uploadOrFetchCode()`.
+Start a deployment for a source that is already available to the server.
+This is the lower-level call used after `uploadOrFetchCode()`.
 
 ```javascript
 const job = await cloud.deployUpload({
@@ -128,7 +135,8 @@ const job = await cloud.deployUpload({
 });
 ```
 
-It accepts the same options as `deploy()` but does not upload anything. `source` must already be an `upload://` key, a Git repository, an HTTPS `.tar` URL or a `registry://` reference.
+It accepts the same options as `deploy()` but does not upload anything. `source` must already be an `upload://` key,
+a Git repository, an HTTPS `.tar` URL or a `registry://` reference.
 
 Returns:
 
@@ -161,7 +169,7 @@ Possible statuses are `running` and `done`. When `status` is `done`, the deploym
   "result": {
     "success": true,
     "buildDone": true,
-    "url": "my-app.dorca.dev",
+    "url": "my-app-a1b.dorca.dev",
     "resourcesName": "my-app",
     "deploymentId": "a1b2c3d"
   }
@@ -187,7 +195,8 @@ Pass-through sources are strings starting with:
 - `upload://`
 - `registry://`
 
-Local directories are uploaded as an archive. `node_modules`, `.next`, `.idea`, `.git` and `.venv` are skipped. `.cloudignore` applies when present, otherwise `.dockerignore`. Archives over 10,000 MB are rejected.
+Local directories are uploaded as an archive. `node_modules`, `.next`, `.idea`, `.git` and `.venv`
+are skipped. `.cloudignore` applies when present, otherwise `.dockerignore`. Archives over 10,000 MB are rejected.
 
 Returns:
 
@@ -247,7 +256,8 @@ Look up an element by exact name.
 const item = await cloud.find("my-app");
 ```
 
-The optional second argument, `elementType`, is accepted for compatibility. Returns the matching element or an empty body when no exact match exists.
+The optional second argument, `elementType`, is accepted for compatibility.
+Returns the matching element or an empty body when no exact match exists.
 
 ## addSecret
 
@@ -270,7 +280,8 @@ Delete a tenant secret.
 await cloud.removeSecret("DB_PASSWORD");
 ```
 
-Running containers keep their current configuration. Redeploy the app or change a variable to pick up a new secret value.
+Running containers keep their current configuration.
+Redeploy the app or change a variable to pick up a new secret value.
 
 ## listSecrets
 
@@ -307,6 +318,17 @@ if (!result.success || !result.isValid) {
 
 Returns `{success: true, isValid: boolean}`.
 
+## getProfile
+
+Return information about the current session.
+
+```javascript
+const session = await cloud.getProfile();
+console.log(session.tenantId, session.username, session.version);
+```
+
+Returns `{success: true, tenantId, tenantRole, userId, username, email, role, globalRole, version, server, mode}`.
+
 ## getDomainTarget
 
 Compute the DNS target a custom domain must point to.
@@ -336,7 +358,8 @@ Return the element configuration.
 const info = await element.info();
 ```
 
-Apps include ports, variables, volumes, domains, size, region and capacity. Pages include domains and background image information. The exact fields depend on the element type.
+Apps include ports, variables, volumes, domains, size, region and capacity.
+Pages include domains and background image information. The exact fields depend on the element type.
 
 ## remove
 
@@ -448,11 +471,13 @@ if (result.success) {
 }
 ```
 
-At most the last 1000 lines are returned. Logs are available for apps, pages, builds and deployments. Page logs may return an explanatory entry instead.
+At most the last 1000 lines are returned. Logs are available for apps, pages, builds and deployments.
+Page logs may return an explanatory entry instead.
 
 ## onLogChange
 
-Poll for new log lines and invoke a callback with each batch. Nested build logs are resolved into a flat list with a `depth` value.
+Poll for new log lines and invoke a callback with each batch.
+Nested build logs are resolved into a flat list with a `depth` value.
 
 ```javascript
 const subscription = element.onLogChange((batch) => {
@@ -466,7 +491,8 @@ subscription.reFetch();     // fetch immediately
 subscription.unsubscribe(); // final fetch and stop polling
 ```
 
-This method is synchronous and returns `{unsubscribe, reFetch}`. It polls periodically. Call `unsubscribe()` when you no longer need updates.
+This method is synchronous and returns `{unsubscribe, reFetch}`. It polls periodically. Call `unsubscribe()`
+when you no longer need updates.
 
 Log entries contain `log`, `depth`, and optionally `subElement` when the line refers to a nested element.
 
@@ -500,6 +526,7 @@ Only apps support actions. Unknown action names and unsupported element types re
 - **`listSecrets()`**, `success`, `results`
 - **`cloudStatus()`**, `success`
 - **`checkToken()`**, `success`, `isValid`
+- **`getProfile()`**, `success`, `tenantId`, `userId`, `username`, `version`
 - **`getDomainTarget()`**, `success`, `domainTarget`
 - **`info()`**, Element fields
 - **`remove()`**, `success`
@@ -517,9 +544,9 @@ Only apps support actions. Unknown action names and unsupported element types re
 - **`action()`**, `success`
 
 <NextStep
-    prevHref="/docs/sdks/javascript/"
-    prevTitle="Dorca Cloud JavaScript SDK"
-    href="/docs/guides/ci/"
-    title="Deploying from CI"
-    description="Use the SDK to gate a pipeline."
+prevHref="/docs/sdks/javascript/"
+prevTitle="Dorca Cloud JavaScript SDK"
+href="/docs/guides/ci/"
+title="Deploying from CI"
+description="Use the SDK to gate a pipeline."
 />

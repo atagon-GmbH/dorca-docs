@@ -100,7 +100,7 @@ Resources:
     ...
 ```
 
-The generated default hostname is derived from this name.
+App hostnames append the first three characters of your tenant id, for example `my-api-a1b.dorca.dev`.
 
 ## Resource fields
 

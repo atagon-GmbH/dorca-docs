@@ -75,7 +75,7 @@ If something fails, the log and the result contain an error. Start there rather 
 The CLI prints a live-log URL immediately:
 
 ```text
-https://dorca.dev/d/a1b2c3d
+https://my.dorca.dev/d/a1b2c3d
 ```
 
 It also streams new log lines into the terminal while the build runs. After the command finishes, inspect logs with:

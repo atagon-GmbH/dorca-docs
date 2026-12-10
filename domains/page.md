@@ -1,6 +1,6 @@
 # Custom domains and HTTPS
 
-Every app and page gets an automatically generated HTTPS hostname. You can attach one or more custom domains in the template, with the SDK, or in the dashboard.
+Every app and page gets a generated HTTPS hostname. App hostnames include the first three characters of your tenant id. You can add custom domains in the template, with the SDK, or in the dashboard.
 
 <LearningGoals>
 - How generated hostnames work.
@@ -10,16 +10,9 @@ Every app and page gets an automatically generated HTTPS hostname. You can attac
 
 ## Default hostname
 
-Dorca Cloud derives a hostname from the resource name:
+App hostnames look like `<resource-name>-<tenant-prefix>.<root-domain>`. The prefix is the first three characters of your tenant id, which keeps names unique across tenants. So `my-app` in a tenant starting with `a1b` becomes `my-app-a1b.dorca.dev`.
 
-```yaml
-Resources:
-  my-app:
-    type: nodejs:20
-    source: ./
-```
-
-The deployed element is reachable at a hostname such as `my-app.dorca.dev`. The exact root domain depends on the environment. Use `cloud list` or `cloud info <elementId>` to read the assigned hostname.
+The root domain depends on the environment. Run `cloud list` or `cloud info <elementId>` to see the exact hostname.
 
 ## Attaching domains in the template
 
@@ -70,7 +63,7 @@ console.log(attached.domainId, attached.domainTarget);
 
 `addDomain()` returns `{success, domainId, domainTarget}`. `getDomainTarget()` returns `{success, domainTarget}`.
 
-DNS propagation can take a few minutes. TLS is provisioned after the name resolves to the platform edge.
+DNS propagation can take a few minutes. TLS is provisioned after the name resolves to the platform edge. While waiting, confirm the record with `dig` or one of the [DNS lookup tools](#dns-not-resolving).
 
 ## HTTPS and certificates
 
@@ -136,6 +129,13 @@ Check the record type and value. The target is a hostname, not an IP address:
 dig +short www.example.com CNAME
 ```
 
+No terminal at hand? These tools run the same lookup from resolvers around the world:
+
+- [DNS Checker](https://dnschecker.org/) checks how a `CNAME` resolves across many locations.
+- [Google Admin Toolbox Dig](https://toolbox.googleapps.com/apps/dig/) queries a specific record type at a chosen resolver.
+- [MXToolbox DNS Lookup](https://mxtoolbox.com/DNSLookup.aspx) lists the records a domain currently publishes.
+- [WhatsMyDNS](https://www.whatsmydns.net/) shows propagation for a record over time.
+
 ### SSL certificate error
 
 The certificate may still be provisioning, or DNS may point somewhere else. Confirm the `CNAME` target matches the value returned by `addDomain()` or `getDomainTarget()`. See [Troubleshooting](/docs/troubleshooting/) for the exact error text.
@@ -162,7 +162,7 @@ Check that the `CNAME` record points at the returned `domainTarget` and that DNS
 </QuickCheck>
 
 <Recap>
-- Every app and page has a generated HTTPS hostname.
+- Every app and page has a generated HTTPS hostname. App hostnames include the first three characters of the tenant id.
 - Attach custom domains with `domains[].domainName`.
 - Point a `CNAME` at the returned target.
 - Removing a template entry does not detach an existing domain; use `removeDomain()`.
